@@ -1,15 +1,15 @@
 package testc.projetasmaarchi.Entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import java.util.List;
 
 @Entity
+@Table(name = "foyer")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,7 +17,20 @@ import lombok.Setter;
 public class Foyer {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    long IdFoyer;
-    String nomFoyer;
-    long capaciteFoyer;
+    private Long idFoyer;
+
+    @Column(nullable = false)
+    private String nomFoyer;
+
+    @Column(nullable = false)
+    private Long capaciteFoyer;
+
+    @OneToOne
+    @JoinColumn(name = "id_universite")
+    @JsonIgnore
+    private Universite universite;
+
+    @OneToMany(mappedBy = "foyer", cascade = CascadeType.ALL)
+    @JsonIgnore
+    private List<Bloc> blocs;
 }

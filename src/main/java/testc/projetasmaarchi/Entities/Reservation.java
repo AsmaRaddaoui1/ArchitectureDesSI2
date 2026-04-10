@@ -1,14 +1,11 @@
 package testc.projetasmaarchi.Entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
 import java.util.Date;
 
 @Entity
@@ -18,9 +15,18 @@ import java.util.Date;
 @AllArgsConstructor
 public class Reservation {
     @Id
-    String IdReservation;
-    Date AnneeUniversitaire;
-    boolean estValide;
+    private String idReservation;
 
+    private Date anneeUniversitaire;
+    private boolean estValide;
+
+    @ManyToOne
+    @JoinColumn(name = "id_chambre")
+    @JsonIgnore
+    private Chambre chambre;
+
+    @ManyToOne
+    @JoinColumn(name = "id_etudiant")
+    @JsonIgnore
+    private Etudiant etudiant;
 }
-

@@ -1,13 +1,13 @@
 package testc.projetasmaarchi.Entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import java.util.List;
 
 @Entity
 @Getter
@@ -17,9 +17,20 @@ import lombok.Setter;
 public class Chambre {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long idChambre;
-    Long numeroChambre;
-    TypeChambre typeC;
+    private Long idChambre;
 
+    private Long numeroChambre;
 
+    @Enumerated(EnumType.STRING)
+    private TypeChambre typeC;
+
+    @ManyToOne
+    @JoinColumn(name = "id_bloc")
+    @JsonIgnore
+    private Bloc bloc;
+
+    @OneToMany(mappedBy = "chambre", cascade = CascadeType.ALL)
+    @JsonIgnore
+    private List<Reservation> reservations;
+    // Dans Chambre.java
 }

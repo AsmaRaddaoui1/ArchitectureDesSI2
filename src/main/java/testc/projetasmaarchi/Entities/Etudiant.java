@@ -1,15 +1,12 @@
 package testc.projetasmaarchi.Entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @Getter
@@ -19,12 +16,14 @@ import java.util.Date;
 public class Etudiant {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long idEtudiant;
-    String nomEt;
-    String prenomEt;
-    Long cin;
-    String ecole;
-    Date dateNaissance;
+    private Long idEtudiant;
 
+    private String nomEt;
+    private String prenomEt;
+    private Long cin;
+    private String ecole;
+    private Date dateNaissance;
 
+    @OneToMany(mappedBy = "etudiant", cascade = CascadeType.ALL)
+    private List<Reservation> reservations;
 }
